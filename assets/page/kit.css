@@ -1,0 +1,38 @@
+/* A plain starting point. A theme replaces the first block and adds its own objects in the plates.
+   A plate gets data-shown when it comes on screen: .plate:not([data-shown]) is the place for how an entrance begins. */
+:root {
+  --page: #f6f7f5;
+  --text: #22302b;
+  --muted: #61706a;
+  --hairline: #cfd6d2;
+  --accent: #2d6a4f;
+  --serif: "Headline", "Songti SC", "STSong", "SimSun", "Times New Roman", serif;
+  --sans: "Body", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  /* one colour per tool, the same on every plate, never used for anything else */
+  --tool-antigravity: #d9542b;
+  --tool-claude: #a0409a;
+  --tool-codex: #2e9e8f;
+  --tool-dsh: #5b3fa0;
+  --tool-gemini: #0f7a3d;
+  --tool-kimi: #e0559b;
+  --tool-openclaw: #8f7a10;
+  --tool-opencode: #a03030;
+  --tool-qwen: #2a6fd6;
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.0625rem/1.75 var(--sans); }
+:where(h1, h2, p, figure, ul, table) { margin: 0; padding: 0; }
+.plate { display: flex; flex-direction: column; justify-content: center; gap: 2rem; min-height: 100svh; padding: 3.5rem max(5vw, 1.25rem); box-sizing: border-box; border-bottom: 1px solid var(--hairline); overflow: hidden; }
+.headline { font: 700 calc(1.6rem + 2.6vw)/1.25 var(--serif); }
+.figure { font: 700 calc(3rem + 9vw)/1 var(--serif); font-variant-numeric: tabular-nums; }
+.figure i { font-style: normal; font-size: 35%; padding-inline-start: .2em; }
+.remark { max-width: 60ch; color: var(--muted); }
+.plate button { align-self: start; min-width: 2.75rem; min-height: 2.75rem; padding: 0 1.2rem; border: 1px solid currentColor; background: none; color: inherit; font: inherit; cursor: pointer; }
+.method { color: var(--muted); font-size: .95rem; }
+.method summary { width: fit-content; min-height: 2.75rem; line-height: 2.75rem; cursor: pointer; }
+.badge { width: 3rem; height: 3rem; flex: none; }
+.badge text { font: 700 23px var(--sans); fill: #fff; text-anchor: middle; }
+#pictures { position: absolute; }
+/* without effects everything is shown the way it ends */
+[data-effects="off"] *, [data-effects="off"] *::before, [data-effects="off"] *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+#tag { position: fixed; inset: auto; margin: 0; padding: .6rem .8rem; max-width: 18rem; border: 0; background: var(--text); color: #fff; font-size: .9rem; line-height: 1.5; pointer-events: none; }

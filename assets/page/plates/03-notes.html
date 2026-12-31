@@ -1,0 +1,13 @@
+<section class="plate" id="plate-3">
+  <h2 class="headline">数据说明</h2>
+  <table class="notes"></table>
+</section>
+<style>
+.notes { border-collapse: collapse; width: fit-content; }
+.notes td { padding: .6rem 2rem .6rem 0; border-top: 1px solid var(--hairline); }
+</style>
+<script>
+const { data, t, brief, part, day, time } = kit, { sum, about } = data;
+document.querySelector('.notes').innerHTML = t`${[['数据截止', about.read_at && `${day(about.read_at)} ${time(about.read_at)}`], ['模型请求', brief(sum.requests)], ['发出的消息', brief(sum.messages)], ['按账本补回的用量', part(sum.restored / sum.tokens)]]
+  .map(([name, value]) => t`<tr><td>${name}</td><td>${value}</td></tr>`)}`;
+</script>

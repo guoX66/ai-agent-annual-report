@@ -1,0 +1,35 @@
+{
+  "year": 2026,
+  "timezone": "Asia/Shanghai",
+  "until": "",
+  "language": "zh-CN",
+  "title": "我的 AI 编程这一年",
+  "read_text": "start",
+  "machines": [
+    {"id": "local", "name": "我的电脑", "folders": []}
+  ],
+  "skip": "",
+  "topics": [],
+  "pins": {},
+  "other": "其他",
+  "bots": "",
+  "called": "",
+  "mine": "",
+  "ignore": [],
+  "words": [],
+  "phrases": [],
+  "hide": [],
+  "short_message": 8,
+  "idle_minutes": 45,
+  "model_endings": "",
+  "fonts": [],
+  "share": {
+    "rename": {},
+    "times": "hour",
+    "topic_dates": "month",
+    "messages_per_day": false,
+    "money": false,
+    "leave_out": [],
+    "max_kb": 0
+  }
+}

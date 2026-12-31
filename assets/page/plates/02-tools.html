@@ -1,0 +1,18 @@
+<section class="plate" id="plate-2">
+  <h2 class="headline"></h2>
+  <div class="tools-bars"></div>
+  <details class="method"><summary>数据说明</summary><p>条的长度按 token 用量画，数字取自各工具自己的日志。其中 <span class="tools-cached"></span> 是反复读取的历史内容。</p></details>
+</section>
+<style>
+.tools-bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: .75rem 1rem; align-items: center; }
+.tools-bars b { height: 1.5rem; min-width: 2px; background: var(--hue); transform-origin: left; transition: scale .9s; }
+.plate:not([data-shown]) .tools-bars b { scale: 0 1; }
+</style>
+<script>
+const { data, t, brief, part, hue, tag } = kit, here = document.getElementById('plate-2'), most = data.tools[0];
+here.querySelector('h2').textContent = `用得最多的是 ${most.name}，占 ${part(most.tokens / data.sum.tokens)}`;
+here.querySelector('.tools-cached').textContent = part(data.sum.cached / data.sum.tokens);
+const bars = here.querySelector('.tools-bars');
+bars.innerHTML = t`${data.tools.map((x) => t`<span>${x.name}</span><b tabindex="0" style="--hue: ${hue(x.id)}; width: ${(100 * x.tokens / most.tokens).toFixed(2)}%"></b><span>${brief(x.tokens)}</span>`)}`;
+bars.querySelectorAll('b').forEach((b, i) => tag(b, () => t`${data.tools[i].name}：${brief(data.tools[i].requests)} 次请求`));
+</script>

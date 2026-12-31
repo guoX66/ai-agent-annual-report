@@ -1,0 +1,19 @@
+<section class="plate" id="plate-1">
+  <h1 class="headline"></h1>
+  <p class="figure"><span></span><i></i></p>
+  <p class="remark"></p>
+  <ul class="cover-tools"></ul>
+</section>
+<style>
+.cover-tools { display: flex; flex-wrap: wrap; gap: 1rem 2rem; list-style: none; }
+.cover-tools li { display: flex; align-items: center; gap: .6rem; }
+</style>
+<script>
+const { data, t, pieces, day, badge, roll, when } = kit, here = document.getElementById('plate-1');
+const total = pieces(data.sum.tokens);
+here.querySelector('h1').textContent = document.title;
+here.querySelector('.figure i').textContent = `${total.unit} token`;
+here.querySelector('.remark').textContent = `${day(data.about.first)}至${day(data.about.last)}，${data.about.machines} 台电脑`;
+here.querySelector('ul').innerHTML = t`${data.tools.map((x) => t`<li>${badge(x.id)}${x.name}</li>`)}`;
+when(1, () => roll(here.querySelector('.figure span'), +total.number.replace(/,/g, ''), (x) => x.toFixed(total.number.includes('.') ? 1 : 0)));
+</script>
