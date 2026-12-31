@@ -1,6 +1,7 @@
 ---
 name: ai-agent-annual-report
 description: 把一个人一年里用 AI 编程 agent（Antigravity、Claude Code、Codex、DSH、Gemini CLI、Kimi CLI、OpenClaw、OpenCode、Qwen Code）留下的本地日志，做成「年度报告 / Wrapped」式的单文件网页。先向用户确认扫盘风险、可用的 SSH 主机、哪些内容不能碰、要不要隐藏敏感信息，再找日志、去重统计、找故事、定主题、分屏制作，默认用子智能体交叉审查、独立核对。用户想要 AI 使用年度总结、年终回顾、agent wrapped、year in review，问"我今年用了多少 token""今年和 Claude / Codex 一起干了多少活"，或者想把自己的 agent 使用记录做成好看的网页、海报时，就用这个 skill，哪怕他只说"帮我做个总结"。不用于团队计费报表，也不用于查单次会话的用量。
+license: MIT
 compatibility: Claude Code。Python 3.9 以上。截图和走查要 Node 22 以上和 Chrome 或 Edge。可选：zstandard（读压缩过的日志）、fonttools 和 brotli（嵌入字体）、Pillow、numpy、scipy（裁立绘）。
 ---
 

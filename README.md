@@ -55,6 +55,10 @@ python scripts/selftest.py
 - 设定图来自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)，仓库作者补全的部分以 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 授权，不代表原画师授权。
 - **只能非商业使用，必须署名。** 细则见 [references/portraits.md](references/portraits.md)。
 
+## 许可证
+
+本仓库的代码和文档用 [MIT](LICENSE) 许可证。立绘不在授权范围内，按上一节的规定使用。
+
 ## 文件
 
 | | |
